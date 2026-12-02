@@ -2,7 +2,7 @@
 Contributors: applimade
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 
 Displays fresh, public-safe assisted-living availability from the Applimade Growth Engine.

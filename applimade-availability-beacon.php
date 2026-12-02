@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Applimade Availability Beacon
  * Description: Displays a fresh, public-safe availability beacon powered by the Applimade Growth Engine.
- * Version: 0.1.0
+ * Version: 0.1.1
  * Author: Applimade LLC
  * License: GPL-2.0-or-later
  */
@@ -133,7 +133,7 @@ final class Applimade_Availability_Beacon {
             return '<span class="applimade-availability-badge applimade-availability-badge--unknown"><span class="applimade-availability-badge__dot"></span>Ask about current availability</span>';
         }
         $count = absint($data['availableBedCount']);
-        return '<span class="applimade-availability-badge"><span class="applimade-availability-badge__dot"></span>' . esc_html($count . ' ' . ($count === 1 ? 'bed' : 'beds') . ' currently available</span>');
+        return '<span class="applimade-availability-badge"><span class="applimade-availability-badge__dot"></span>' . esc_html($count . ' ' . ($count === 1 ? 'bed' : 'beds') . ' currently available') . '</span>';
     }
 
     private static function cta($settings) {
