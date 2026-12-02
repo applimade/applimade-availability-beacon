@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Applimade Availability Beacon
  * Description: Displays a fresh, public-safe availability beacon powered by the Applimade Growth Engine.
- * Version: 0.1.1
+ * Version: 0.1.2
  * Author: Applimade LLC
  * License: GPL-2.0-or-later
  */
@@ -123,7 +123,9 @@ final class Applimade_Availability_Beacon {
             if ($settings['show_rates'] === '1' && (isset($bed['monthlyRateMin']) || isset($bed['monthlyRateMax']))) $html .= '<p>' . esc_html('$' . ($bed['monthlyRateMin'] ?? '—') . '–$' . ($bed['monthlyRateMax'] ?? '—') . '/month') . '</p>';
             $html .= '</article>';
         }
-        $html .= '</div><p class="applimade-beacon__meta">Availability last checked ' . esc_html(wp_date(get_option('date_format'), current_time('timestamp'))) . '.</p>' . self::cta($settings) . '</section>';
+        $updated_at = !empty($data['updatedAt']) ? strtotime($data['updatedAt']) : false;
+        $freshness_label = $updated_at ? wp_date(get_option('date_format') . ' ' . get_option('time_format'), $updated_at) : 'recently';
+        $html .= '</div><p class="applimade-beacon__meta">Availability last updated ' . esc_html($freshness_label) . '.</p>' . self::cta($settings) . '</section>';
         return $html;
     }
 
